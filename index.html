@@ -1,327 +1,87 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CSE PAL | Professional Financial Analysis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE PAL | LMF Company Analysis</title>
 <style>
-:root{--bg:#081321;--panel:#112238;--panel2:#172c45;--line:#29415d;--green:#43ddb0;--blue:#62a9ff;--text:#edf5ff;--muted:#9db0c8;--red:#ff7777;--gold:#f4c76b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{background:#0d1d30;border-bottom:1px solid var(--line);padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.logo{font-size:25px;font-weight:bold;color:var(--green)}
-.logo span{color:white}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-button,select,input{font:inherit}
-nav button,.tab{background:transparent;color:var(--muted);border:0;padding:10px 12px;cursor:pointer;border-radius:7px}
-nav button:hover,.tab.active{background:var(--panel2);color:var(--green)}
-.hero{padding:45px 5%;background:linear-gradient(120deg,#163653,#0b192b)}
-.hero small{color:var(--green);letter-spacing:2px}
-h1{font-size:36px;margin:13px 0}
-.hero p{color:#c1d0e2;line-height:1.7;max-width:750px}
-.container{padding:25px 5%;max-width:1450px;margin:auto}
-.section{margin-bottom:28px}
-h2{font-size:21px;margin:0 0 17px}
-h3{font-size:16px;color:var(--green);margin:0 0 12px}
-p{line-height:1.6}
-.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:12px}
-.metric{font-size:25px;font-weight:bold;margin:9px 0;color:var(--green)}
-.metric-label{color:var(--muted);font-size:13px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-input,select{background:#0a192a;border:1px solid var(--line);color:white;padding:12px;border-radius:8px;min-width:180px}
-.primary{background:var(--green);color:#061a20;border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
-.secondary{background:var(--panel2);color:white;border:1px solid var(--line);padding:10px 14px;border-radius:8px;cursor:pointer}
-.tabs{display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:18px}
-.tab{cursor:pointer}
-.panel{display:none}
-.panel.active{display:block}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:13px 10px;text-align:left;border-bottom:1px solid var(--line)}
-th{color:var(--green);background:#142a40}
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-.good{color:var(--green)}
-.bad{color:var(--red)}
-.gold{color:var(--gold)}
-.ratio-card{background:var(--panel);padding:16px;border:1px solid var(--line);border-radius:10px}
-.ratio-card strong{font-size:17px;color:var(--green)}
-.ratio-card p{font-size:13px;color:var(--muted);margin-bottom:0}
-.notice{padding:14px;background:#302b1d;border:1px solid #65552c;color:#f4d994;border-radius:9px;font-size:13px;line-height:1.6}
-.bar-bg{height:9px;background:#263b52;border-radius:8px;overflow:hidden;margin:10px 0}
-.bar{height:100%;background:var(--green);border-radius:8px}
-footer{text-align:center;padding:28px;color:var(--muted);border-top:1px solid var(--line)}
-.hidden{display:none}
-@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{gap:2px}nav button{padding:8px;font-size:12px}.hero{padding:32px 5%}h1{font-size:29px}.container{padding:20px 4%}}
+:root{--bg:#f4f7fb;--card:#fff;--ink:#17243a;--muted:#718096;--line:#e6ebf2;--blue:#2457d6;--green:#0b9b72;--red:#d84b59;--navy:#102447}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#102447,#2457d6);color:#fff;padding:24px max(18px,calc((100% - 1180px)/2))}
+.brand{font-size:25px;font-weight:800;letter-spacing:1px}.brand span{color:#8fe4c8}.sub{opacity:.8;margin-top:4px}
+main{max-width:1180px;margin:22px auto;padding:0 16px}.company-head{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:25px;margin:0 0 4px}.muted{color:var(--muted)}.tag{display:inline-block;background:#eaf0ff;color:#2457d6;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700}
+.price{font-size:30px;font-weight:800}.up{color:var(--green)}.down{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 3px 14px #10244708}
+.kpi small{display:block;color:var(--muted);font-size:12px}.kpi strong{display:block;font-size:21px;margin-top:7px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:18px 0}.tabs button{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:9px;color:var(--ink);font-weight:700;white-space:nowrap;cursor:pointer}.tabs button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.panel{display:none}.panel.active{display:block}.section-title{font-size:18px;margin:0 0 14px}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:700}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#eef7f3;color:#087d5d;font-size:12px}
+.bar{height:10px;background:#edf1f7;border-radius:20px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2457d6,#21b58b);border-radius:20px}
+.note{background:#fff8e8;border:1px solid #f3dfaa;color:#765716;padding:13px 15px;border-radius:11px;font-size:13px;margin:15px 0}
+.footer{color:var(--muted);font-size:12px;text-align:center;padding:25px}
+canvas{width:100%;height:230px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}h1{font-size:21px}.price{font-size:26px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.kpi strong{font-size:18px}}
 </style>
 </head>
 <body>
-
-<header>
- <div class="logo">CSE <span>PAL</span></div>
- <nav>
-  <button onclick="showPage('home')">Home</button>
-  <button onclick="showPage('companies')">Companies</button>
-  <button onclick="showPage('financials')">Financials</button>
-  <button onclick="showPage('ratios')">Ratios</button>
-  <button onclick="showPage('valuation')">Valuation</button>
- </nav>
-</header>
-
-<section class="hero">
- <small>COLOMBO STOCK EXCHANGE · SRI LANKA</small>
- <h1>Professional Financial<br>Analysis Platform</h1>
- <p>Research listed companies, understand financial performance, compare ratios, study cash flows and evaluate business value in one platform.</p>
- <button class="primary" onclick="showPage('companies')">Explore Companies →</button>
+<header><div class="brand">CSE <span>PAL</span></div><div class="sub">Professional Financial Analysis Platform · Sri Lanka</div></header>
+<main>
+<div class="company-head">
+ <div><div class="tag">COMPANY PROFILE · CONSUMER / FOOD</div><h1>Lanka Milk Foods (CWE) PLC</h1><div class="muted">Ticker: LMF.N0000 · Colombo Stock Exchange</div></div>
+ <div><div class="price">Rs. 83.90</div><div class="muted">Reference price · 24 Dec 2026</div></div>
+</div>
+<div class="note"><b>Data status:</b> This is a preliminary dashboard draft. Figures below are sample/reference figures from the working draft and have not been independently verified against the latest CSE filings. They are not live market data or investment advice. Verify all values before making decisions.</div>
+<div class="grid">
+ <div class="card kpi"><small>Market capitalisation</small><strong>Rs. 33.56 Bn</strong></div>
+ <div class="card kpi"><small>52-week range</small><strong>64.90 – 97.70</strong></div>
+ <div class="card kpi"><small>EPS · FY 2025/26</small><strong>Rs. 6.55</strong></div>
+ <div class="card kpi"><small>Net asset value / share</small><strong>Rs. 95.39</strong></div>
+</div>
+<div class="tabs">
+ <button class="active" onclick="showTab('overview',this)">Overview</button>
+ <button onclick="showTab('profile',this)">Company Profile</button>
+ <button onclick="showTab('financials',this)">Financials</button>
+ <button onclick="showTab('ratios',this)">Ratios</button>
+ <button onclick="showTab('valuation',this)">Valuation</button>
+</div>
+<section id="overview" class="panel active">
+ <div class="two">
+  <div class="card"><h2 class="section-title">Financial snapshot · FY 2025/26</h2>
+   <table><tr><th>Metric</th><th>Rs. Mn</th></tr><tr><td>Revenue</td><td>20,827</td></tr><tr><td>Gross profit</td><td>3,373</td></tr><tr><td>Profit after tax</td><td>2,621</td></tr><tr><td>Total assets</td><td>46,825</td></tr><tr><td>Total equity</td><td>38,154</td></tr><tr><td>Dividend per share</td><td>1.00</td></tr></table>
+  </div>
+  <div class="card"><h2 class="section-title">Business overview</h2><p>Lanka Milk Foods (CWE) PLC operates in Sri Lanka's dairy and food sector. Review the company's latest annual report for its current product portfolio, subsidiaries, brands, operating segments and strategy.</p><p><span class="pill">Dairy & food sector</span></p><div class="muted">Use the Company Profile tab to record verified business segments and group entities.</div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h2 class="section-title">Recent six-month performance · period ended Sep 2026</h2>
+ <table><tr><th>Metric</th><th>Sep 2026 · Rs. Mn</th><th>EPS</th></tr><tr><td>Revenue</td><td>12,665.5</td><td>—</td></tr><tr><td>Gross profit</td><td>2,423.3</td><td>—</td></tr><tr><td>Operating profit</td><td>1,428.1</td><td>—</td></tr><tr><td>Profit before tax</td><td>1,712.5</td><td>—</td></tr><tr><td>Profit after tax</td><td>1,395.1</td><td>3.49</td></tr></table></div>
 </section>
-
-<main class="container">
-
-<div id="home" class="page">
- <div class="notice section">
-  <b>Data status:</b> This is the initial platform design. Live CSE prices, verified company reports and historical financial data have not yet been connected. Sample values are not actual market data.
+<section id="profile" class="panel">
+ <div class="two">
+  <div class="card"><h2 class="section-title">Company identity</h2><table><tr><td>Company</td><td>Lanka Milk Foods (CWE) PLC</td></tr><tr><td>Symbol</td><td>LMF.N0000</td></tr><tr><td>Market</td><td>Colombo Stock Exchange</td></tr><tr><td>Sector</td><td>Consumer / Food & beverage</td></tr></table></div>
+  <div class="card"><h2 class="section-title">What to verify from annual report</h2><ul><li>Main products and brands</li><li>Subsidiaries and associates</li><li>Manufacturing and distribution</li><li>Major risks and strategy</li><li>Directors and ownership</li></ul></div>
  </div>
- <div class="section">
-  <h2>Platform Overview</h2>
-  <div class="grid">
-   <div class="card"><h3>Company Profiles</h3><p class="muted">Business activities, subsidiaries, ownership and company history.</p></div>
-   <div class="card"><h3>Financial Statements</h3><p class="muted">Income statement, balance sheet and cash flow analysis.</p></div>
-   <div class="card"><h3>Financial Ratios</h3><p class="muted">Profitability, valuation, liquidity, debt and growth.</p></div>
-   <div class="card"><h3>Historical Analysis</h3><p class="muted">Annual and quarterly performance comparisons.</p></div>
-   <div class="card"><h3>Company Valuation</h3><p class="muted">Intrinsic value, fair value and margin of safety.</p></div>
-   <div class="card"><h3>Investment Research</h3><p class="muted">Strengths, risks, opportunities and financial trends.</p></div>
-  </div>
+</section>
+<section id="financials" class="panel">
+ <div class="card"><h2 class="section-title">Annual financial summary · working dataset</h2><table><tr><th>Financial year</th><th>Revenue (Rs. Mn)</th><th>Gross profit</th><th>PAT</th><th>EPS (Rs.)</th></tr><tr><td>2025/26</td><td>20,827</td><td>3,373</td><td>2,621</td><td>6.55</td></tr><tr><td>2024/25</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>2023/24</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>2022/23</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>2021/22</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></table><p class="muted">Dashes mean data has not yet been entered or verified. Add figures from audited annual reports.</p></div>
+ <div class="grid"><div class="card kpi"><small>Income statement</small><strong>Revenue → PAT</strong></div><div class="card kpi"><small>Balance sheet</small><strong>Assets / liabilities</strong></div><div class="card kpi"><small>Cash flow</small><strong>Operating cash</strong></div><div class="card kpi"><small>History</small><strong>5–10 years</strong></div></div>
+</section>
+<section id="ratios" class="panel">
+ <div class="card"><h2 class="section-title">Key ratios · preliminary calculations</h2><table><tr><th>Ratio</th><th>Value</th><th>How to read it</th></tr><tr><td>EPS</td><td>Rs. 6.55</td><td>Profit attributable per share</td></tr><tr><td>Approx. P/E</td><td>12.81x</td><td>Price ÷ annual EPS</td></tr><tr><td>Approx. P/B</td><td>0.88x</td><td>Price ÷ NAV per share</td></tr><tr><td>Gross profit margin</td><td>16.20%</td><td>Gross profit ÷ revenue</td></tr><tr><td>Net profit margin</td><td>12.59%</td><td>PAT ÷ revenue</td></tr><tr><td>ROE</td><td>—</td><td>Needs average equity</td></tr><tr><td>ROA</td><td>—</td><td>Needs average assets</td></tr><tr><td>Debt / equity</td><td>—</td><td>Needs total debt</td></tr><tr><td>Current ratio</td><td>—</td><td>Needs current assets & liabilities</td></tr><tr><td>Dividend yield</td><td>1.19%</td><td>DPS ÷ share price</td></tr></table></div>
+</section>
+<section id="valuation" class="panel">
+ <div class="two">
+  <div class="card"><h2 class="section-title">Market valuation</h2><table><tr><td>Reference share price</td><td>Rs. 83.90</td></tr><tr><td>EPS</td><td>Rs. 6.55</td></tr><tr><td>P/E</td><td>12.81x</td></tr><tr><td>NAV per share</td><td>Rs. 95.39</td></tr><tr><td>P/B</td><td>0.88x</td></tr></table></div>
+  <div class="card"><h2 class="section-title">Valuation checklist</h2><ul><li>Compare P/E with sector peers</li><li>Review 5-year earnings consistency</li><li>Check operating cash flow</li><li>Assess debt and capital expenditure</li><li>Estimate fair value using multiple methods</li></ul></div>
  </div>
- <div class="section">
-  <h2>Analysis Areas</h2>
-  <div class="grid">
-   <div class="card"><div class="metric">01</div>Profitability</div>
-   <div class="card"><div class="metric">02</div>Financial Strength</div>
-   <div class="card"><div class="metric">03</div>Growth</div>
-   <div class="card"><div class="metric">04</div>Valuation</div>
-  </div>
- </div>
-</div>
-
-<div id="companies" class="page hidden">
- <h2>Company Research Centre</h2>
- <p class="muted">Search and select a listed company. Company records will be connected in the next data-development stage.</p>
- <div class="toolbar">
-  <input id="companySearch" placeholder="Search company name or ticker">
-  <button class="primary" onclick="searchCompany()">Search</button>
- </div>
- <div class="card">
-  <h3>Company Profile</h3>
-  <p id="companyResult">No company data connected yet.</p>
-  <div class="grid">
-   <div><p class="muted">Company Name</p><b>Awaiting data</b></div>
-   <div><p class="muted">Ticker</p><b>Awaiting data</b></div>
-   <div><p class="muted">Industry</p><b>Awaiting data</b></div>
-   <div><p class="muted">Listed Date</p><b>Awaiting data</b></div>
-  </div>
- </div>
- <div class="section">
-  <h2>Profile Information</h2>
-  <div class="grid">
-   <div class="ratio-card"><strong>Business Overview</strong><p>Main products, services and revenue sources.</p></div>
-   <div class="ratio-card"><strong>Ownership</strong><p>Major shareholders and ownership percentages.</p></div>
-   <div class="ratio-card"><strong>Group Structure</strong><p>Subsidiaries, associates and holding companies.</p></div>
-   <div class="ratio-card"><strong>Management</strong><p>Board of directors and management information.</p></div>
-   <div class="ratio-card"><strong>Industry Position</strong><p>Competitors, market position and industry trends.</p></div>
-   <div class="ratio-card"><strong>Business Risks</strong><p>Key risks, opportunities and challenges.</p></div>
-  </div>
- </div>
-</div>
-
-<div id="financials" class="page hidden">
- <h2>Financial Statements</h2>
- <p class="muted">Annual and quarterly financial statement analysis.</p>
- <div class="tabs">
-  <button class="tab active" onclick="financialTab('income',this)">Income Statement</button>
-  <button class="tab" onclick="financialTab('balance',this)">Balance Sheet</button>
-  <button class="tab" onclick="financialTab('cash',this)">Cash Flow</button>
- </div>
- <div id="income" class="financial-panel">
-  <div class="notice">Income statement data will appear here after company reports are connected.</div>
-  <p>Revenue · Cost of Sales · Gross Profit · Operating Profit · Finance Cost · Tax · Net Profit · EPS</p>
- </div>
- <div id="balance" class="financial-panel hidden">
-  <div class="notice">Balance sheet data will appear here after company reports are connected.</div>
-  <p>Current Assets · Non-current Assets · Total Assets · Total Liabilities · Equity · Retained Earnings</p>
- </div>
- <div id="cash" class="financial-panel hidden">
-  <div class="notice">Cash flow data will appear here after company reports are connected.</div>
-  <p>Operating Cash Flow · Investing Cash Flow · Financing Cash Flow · Net Change in Cash · Free Cash Flow</p>
- </div>
- <div class="section">
-  <h2>Financial Comparison</h2>
-  <div class="card">
-   <p class="muted">Compare current year, previous year and five-year historical performance.</p>
-   <div class="toolbar">
-    <select><option>Annual Comparison</option><option>Quarterly Comparison</option></select>
-    <select><option>5 Years</option><option>10 Years</option></select>
-   </div>
-   <div class="notice">Historical comparison will be activated when verified financial data is available.</div>
-  </div>
- </div>
-</div>
-
-<div id="ratios" class="page hidden">
- <h2>Financial Ratios Library</h2>
- <p class="muted">Important ratios grouped by their purpose. Select a category to understand what each ratio measures.</p>
- <div class="tabs">
-  <button class="tab active" onclick="ratioTab('profit',this)">Profitability</button>
-  <button class="tab" onclick="ratioTab('value',this)">Valuation</button>
-  <button class="tab" onclick="ratioTab('liquidity',this)">Liquidity</button>
-  <button class="tab" onclick="ratioTab('debt',this)">Debt</button>
-  <button class="tab" onclick="ratioTab('growth',this)">Growth</button>
-  <button class="tab" onclick="ratioTab('efficiency',this)">Efficiency</button>
-  <button class="tab" onclick="ratioTab('cashratios',this)">Cash Flow</button>
-  <button class="tab" onclick="ratioTab('special',this)">Advanced</button>
- </div>
-
- <div id="profit" class="ratio-panel">
-  <div class="grid">
-   <div class="ratio-card"><strong>EPS</strong><p>Earnings per Share – profit attributable to each ordinary share.</p></div>
-   <div class="ratio-card"><strong>ROE</strong><p>Return on Equity – profit generated from shareholders' equity.</p></div>
-   <div class="ratio-card"><strong>ROA</strong><p>Return on Assets – how effectively assets generate profit.</p></div>
-   <div class="ratio-card"><strong>ROCE</strong><p>Return on Capital Employed – return from long-term capital.</p></div>
-   <div class="ratio-card"><strong>ROIC</strong><p>Return on Invested Capital – return on operating invested capital.</p></div>
-   <div class="ratio-card"><strong>Gross Profit Margin</strong><p>Gross profit as a percentage of revenue.</p></div>
-   <div class="ratio-card"><strong>Operating Profit Margin</strong><p>Operating profit compared with revenue.</p></div>
-   <div class="ratio-card"><strong>Net Profit Margin</strong><p>Final net profit earned from each unit of revenue.</p></div>
-   <div class="ratio-card"><strong>EBITDA Margin</strong><p>EBITDA compared with revenue.</p></div>
-  </div>
- </div>
-
- <div id="value" class="ratio-panel hidden">
-  <div class="grid">
-   <div class="ratio-card"><strong>P/E</strong><p>Share price compared with earnings per share.</p></div>
-   <div class="ratio-card"><strong>P/B</strong><p>Share price compared with book value per share.</p></div>
-   <div class="ratio-card"><strong>P/S</strong><p>Market value compared with annual revenue.</p></div>
-   <div class="ratio-card"><strong>PEG</strong><p>P/E compared with expected earnings growth.</p></div>
-   <div class="ratio-card"><strong>EV/EBITDA</strong><p>Enterprise value compared with EBITDA.</p></div>
-   <div class="ratio-card"><strong>Dividend Yield</strong><p>Annual dividend compared with share price.</p></div>
-   <div class="ratio-card"><strong>Dividend Payout</strong><p>Percentage of earnings distributed as dividends.</p></div>
-   <div class="ratio-card"><strong>FCF Yield</strong><p>Free cash flow compared with market capitalisation.</p></div>
-   <div class="ratio-card"><strong>Earnings Yield</strong><p>Earnings per share compared with share price.</p></div>
-  </div>
- </div>
-
- <div id="liquidity" class="ratio-panel hidden">
-  <div class="grid">
-   <div class="ratio-card"><strong>Current Ratio</strong><p>Ability to cover short-term liabilities using current assets.</p></div>
-   <div class="ratio-card"><strong>Quick Ratio</strong><p>Short-term payment ability excluding inventory.</p></div>
-   <div class="ratio-card"><strong>Cash Ratio</strong><p>Immediate cash coverage of current liabilities.</p></div>
-   <div class="ratio-card"><strong>Working Capital</strong><p>Current assets minus current liabilities.</p></div>
-  </div>
- </div>
-
- <div id="debt" class="ratio-panel hidden">
-  <div class="grid">
-   <div class="ratio-card"><strong>Debt to Equity</strong><p>Total debt compared with shareholders' equity.</p></div>
-   <div class="ratio-card"><strong>Debt Ratio</strong><p>Total liabilities compared with total assets.</p></div>
-   <div class="ratio-card"><strong>Net Debt/EBITDA</strong><p>Net debt compared with operating earnings.</p></div>
-   <div class="ratio-card"><strong>Interest Coverage</strong><p>Ability to pay interest from operating profit.</p></div>
-   <div class="ratio-card"><strong>Equity Ratio</strong><p>Shareholders' equity as a portion of total assets.</p></div>
-  </div>
- </div>
-
- <div id="growth" class="ratio-panel hidden">
-  <div class="grid">
-   <div class="ratio-card"><strong>Revenue Growth</strong><p>Change in revenue compared with previous period.</p></div>
-   <div class="ratio-card"><strong>EPS Growth</strong><p>Growth in earnings per share.</p></div>
-   <div class="ratio-card"><strong>Net Profit Growth</strong><p>Change in net profit over time.</p></div>
-   <div class="ratio-card"><strong>Asset Growth</strong><p>Change in total assets.</p></div>
-   <div class="ratio-card"><strong>CAGR</strong><p>Compound annual growth rate over multiple years.</p></div>
-  </div>
- </div>
-
- <div id="efficiency" class="ratio-panel hidden">
-  <div class="grid">
-   <div class="ratio-card"><strong>Asset Turnover</strong><p>Revenue generated from total assets.</p></div>
-   <div class="ratio-card"><strong>Inventory Turnover</strong><p>How quickly inventory is sold and replaced.</p></div>
-   <div class="ratio-card"><strong>Receivables Turnover</strong><p>How efficiently customer receivables are collected.</p></div>
-   <div class="ratio-card"><strong>Payables Turnover</strong><p>How quickly supplier obligations are paid.</p></div>
-   <div class="ratio-card"><strong>Cash Conversion Cycle</strong><p>Time required to convert operating investment into cash.</p></div>
-  </div>
- </div>
-
- <div id="cashratios" class="ratio-panel hidden">
-  <div class="grid">
-   <div class="ratio-card"><strong>Operating Cash Flow</strong><p>Cash generated by normal business operations.</p></div>
-   <div class="ratio-card"><strong>Free Cash Flow</strong><p>Operating cash flow less capital expenditure.</p></div>
-   <div class="ratio-card"><strong>OCF/Net Profit</strong><p>Cash generated compared with reported net profit.</p></div>
-   <div class="ratio-card"><strong>Cash Flow Margin</strong><p>Operating cash flow compared with revenue.</p></div>
-   <div class="ratio-card"><strong>Capex Coverage</strong><p>Operating cash flow available to fund capital expenditure.</p></div>
-  </div>
- </div>
-
- <div id="special" class="ratio-panel hidden">
-  <div class="grid">
-   <div class="ratio-card"><strong>Piotroski F-Score</strong><p>Nine-point assessment of profitability, leverage and operating efficiency.</p></div>
-   <div class="ratio-card"><strong>Altman Z-Score</strong><p>Financial distress risk assessment. Model must suit the industry.</p></div>
-   <div class="ratio-card"><strong>DuPont Analysis</strong><p>Breaks ROE into profit margin, asset turnover and leverage.</p></div>
-   <div class="ratio-card"><strong>Economic Value Added</strong><p>Estimates value created above the cost of capital.</p></div>
-   <div class="ratio-card"><strong>Margin of Safety</strong><p>Difference between estimated intrinsic value and market price.</p></div>
-  </div>
- </div>
-
- <div class="notice section">
-  A ratio should not be judged alone. Compare it with the company's history, industry peers, accounting policies and business model. Some ratios are not suitable for banks, insurers or other specialised financial businesses.
- </div>
-</div>
-
-<div id="valuation" class="page hidden">
- <h2>Company Valuation Centre</h2>
- <p class="muted">Tools for studying business value and investment risk.</p>
- <div class="grid">
-  <div class="ratio-card"><strong>DCF Valuation</strong><p>Discounted Cash Flow based on future free cash flow assumptions.</p></div>
-  <div class="ratio-card"><strong>Dividend Discount Model</strong><p>Value estimation based on expected future dividends.</p></div>
-  <div class="ratio-card"><strong>Relative Valuation</strong><p>Compare P/E, P/B and EV/EBITDA with similar companies.</p></div>
-  <div class="ratio-card"><strong>Fair Value</strong><p>Estimated value using transparent financial assumptions.</p></div>
-  <div class="ratio-card"><strong>Margin of Safety</strong><p>Difference between fair value and current market price.</p></div>
-  <div class="ratio-card"><strong>Risk Assessment</strong><p>Review debt, cash flow, earnings quality and business risks.</p></div>
- </div>
- <div class="card section">
-  <h3>Valuation Calculator – Formula Preview</h3>
-  <p class="muted">Estimated value per share = Equity Value ÷ Diluted Shares Outstanding.</p>
-  <p class="muted">Margin of Safety = (Estimated Fair Value − Share Price) ÷ Estimated Fair Value × 100.</p>
-  <div class="notice">The calculator will be connected to verified company financial data and user assumptions in a later stage. No fair value is calculated from sample data here.</div>
- </div>
-</div>
-
+ <div class="note">A low P/B or P/E alone does not prove that a share is undervalued. Fair value needs verified financial statements, forecasts, peer comparisons and risk analysis.</div>
+</section>
+<div class="footer">CSE PAL · Research workspace · Sample dashboard only · Not investment advice</div>
 </main>
-<footer>
- CSE PAL · Professional Financial Analysis Platform<br>
- <small>Research · Understand · Analyse</small>
-</footer>
-
 <script>
-function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function ratioTab(id,btn){
- document.querySelectorAll('.ratio-panel').forEach(p=>p.classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- btn.parentElement.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
-}
-function financialTab(id,btn){
- document.querySelectorAll('.financial-panel').forEach(p=>p.classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- btn.parentElement.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
-}
-function searchCompany(){
- const q=document.getElementById('companySearch').value.trim();
- document.getElementById('companyResult').textContent=q
- ? 'Search requested: '+q+'. Company database is not connected yet.'
- : 'Please enter a company name or ticker.';
-}
+function showTab(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active');}
 </script>
-</body>
-</html>
+</body></html>
